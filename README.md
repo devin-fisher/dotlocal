@@ -39,6 +39,14 @@ Things that *don’t* belong here:
 This repo exists so future-me doesn’t have to rediscover the same solutions again.
 
 ---
+## Install
+
+No formal install but this repo should be placed:
+
+*~/devel/dotlocal*
+
+From there syslinks can and should be made.
+
 
 ## Notes
 

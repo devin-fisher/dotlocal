@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Id": "move-windows-to-active",
+        "Icon": "preferences-system-windows-script-test",
+        "Name": "Move all windows to active screen",
+        "Description": "Move all windows (client) to the active screen",
+        "License": "GPL",
+        "Version": "1.0",
+        "Authors": [{"Name": "Devin", "Email": "dev.fisher@gmail.com"}]
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}
+
