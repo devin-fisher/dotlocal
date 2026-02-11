@@ -1,0 +1,20 @@
+[Unit]
+Description=Generic DBus File Service
+After=graphical.target
+Wants=graphical.target
+
+[Service]
+Type=simple
+# Make sure DBUS_SESSION_BUS_ADDRESS is available
+Environment=XDG_RUNTIME_DIR=%t
+ExecStart=%h/.local/bin/dbus_file
+Restart=on-failure
+RestartSec=2
+
+# Run only for your user session
+# This ensures it uses your session bus
+User=%U
+
+[Install]
+WantedBy=default.target
+

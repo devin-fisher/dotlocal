@@ -1,0 +1,10 @@
+[Unit]
+Description=Move all windows to KVM screen (KVM Connect)
+After=kvm_connected.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/qdbus6 org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut "restoreWindowsToScreen"
+
+[Install]
+WantedBy=kvm_connected.target

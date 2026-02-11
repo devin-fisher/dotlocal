@@ -1,10 +1,10 @@
 {
     "KPackageStructure": "KWin/Script",
     "KPlugin": {
-        "Id": "move-windows-to-active",
+        "Id": "kvm-visible",
         "Icon": "preferences-system-windows-script-test",
-        "Name": "Move all windows to active screen",
-        "Description": "Move all windows (client) to the active screen",
+        "Name": "KVM Visable",
+        "Description": "Pull all windows from a KVM screen to the laptop screen and restore back to KVM screen",
         "License": "GPL",
         "Version": "1.0",
         "Authors": [{"Name": "Devin", "Email": "dev.fisher@gmail.com"}]

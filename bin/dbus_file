@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+import os
+import asyncio
+from pathlib import Path
+from dbus_next.aio import MessageBus
+from dbus_next.service import ServiceInterface, method
+
+# ---------------- CONFIG ----------------
+SERVICE_NAME = "org.local.fileservice"
+OBJECT_PATH = "/org/local/fileservice"
+INTERFACE_NAME = "org.local.fileservice.Files"
+
+# ---------------- HELPERS ----------------
+def get_scope_dir(scope: str) -> Path | None:
+    """Return the directory for a given scope in XDG_RUNTIME_DIR."""
+    xdg_runtime = os.environ.get("XDG_RUNTIME_DIR")
+    if not xdg_runtime:
+        print("XDG_RUNTIME_DIR not set, cannot store files")
+        return None
+    dir_path = Path(xdg_runtime) / scope
+    try:
+        dir_path.mkdir(parents=True, exist_ok=True)
+        return dir_path
+    except Exception as e:
+        print(f"Failed to create directory {dir_path}: {e}")
+        return None
+
+# ---------------- SERVICE ----------------
+class FileService(ServiceInterface):
+    def __init__(self):
+        super().__init__(INTERFACE_NAME)
+
+    @method()
+    async def WriteFile(self, scope: 's', name: 's', data: 's') -> 'b':
+        """Write a string to a file in the scope."""
+        dir_path = get_scope_dir(scope)
+        if not dir_path:
+            return False
+        try:
+            file_path = dir_path / name
+            file_path.write_text(data)
+            return True
+        except Exception as e:
+            print(f"WriteFile failed: {e}")
+            return False
+
+    @method()
+    async def ReadFile(self, scope: 's', name: 's') -> 's':
+        """Read the contents of a file in the scope."""
+        dir_path = get_scope_dir(scope)
+        if not dir_path:
+            return ""
+        try:
+            file_path = dir_path / name
+            if not file_path.exists():
+                return ""
+            return file_path.read_text()
+        except Exception as e:
+            print(f"ReadFile failed: {e}")
+            return ""
+
+    @method()
+    async def DeleteFile(self, scope: 's', name: 's') -> 'b':
+        """Delete a file in the scope."""
+        dir_path = get_scope_dir(scope)
+        if not dir_path:
+            return False
+        try:
+            file_path = dir_path / name
+            if file_path.exists():
+                file_path.unlink()
+            return True
+        except Exception as e:
+            print(f"DeleteFile failed: {e}")
+            return False
+
+# ---------------- MAIN ----------------
+async def main():
+    bus = await MessageBus().connect()
+    interface = FileService()
+    bus.export(OBJECT_PATH, interface)
+    await bus.request_name(SERVICE_NAME)
+    print(f"Generic FileService running at {SERVICE_NAME}{OBJECT_PATH}")
+    await asyncio.Future()  # run forever
+
+if __name__ == "__main__":
+    asyncio.run(main())
+

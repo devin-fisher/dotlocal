@@ -1,0 +1,12 @@
+[Unit]
+Description=Move all windows to laptop screen (KVM Disconnect)
+After=kvm_disconnected.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/qdbus6 org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut "moveWindowsToLaptopScreen"
+ExecStart=/usr/bin/qdbus6 org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut "Switch to Screen 0"
+ExecStart=/usr/bin/qdbus6 org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut "MoveMouseToCenter"
+
+[Install]
+WantedBy=kvm_disconnected.target

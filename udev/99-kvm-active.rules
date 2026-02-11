@@ -1,0 +1,8 @@
+# KVM hub add/remove - send D-Bus signal
+SUBSYSTEM=="usb",
+DEVTYPE=="usb_device",
+ATTR{idVendor}=="05e3",
+ATTR{idProduct}=="0610",
+ATTR{bDeviceClass}=="09",
+ACTION=="add|remove",
+RUN+="/usr/bin/dbus-send --system --type=signal /org/local/kvm/usbhub org.local.kvm.usbhub.HubActivity string:\"KVM USB hub %E{ACTION}\""

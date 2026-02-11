@@ -1,0 +1,23 @@
+[Unit]
+Description=KVM Hub Watcher
+After=default.target
+
+[Service]
+Type=simple
+
+Environment=KVM_VENDOR_ID=05e3
+Environment=KVM_PRODUCT_ID=0610
+Environment=QUIET_TIME=1.5
+Environment=DISCONNECT_TARGET=kvm_disconnected.target
+Environment=CONNECT_TARGET=kvm_connected.target
+Environment=DBUS_INTERFACE=org.local.kvm.usbhub
+Environment=DBUS_PATH=/org/local/kvm/usbhub
+Environment=DBUS_MEMBER=HubActivity
+
+ExecStart=%h/.local/bin/kvm_watcher
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
